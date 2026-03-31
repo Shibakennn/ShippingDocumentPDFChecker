@@ -1,0 +1,2 @@
+# ShippingDocumentPDFChecker
+スキャンされた出荷書類（PDF）からOCRで情報を抽出し、手動確認を行うWebアプリ
