@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Extracted Data – OCR Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Review &amp; Correct Extracted Data</h1>
+      <p class="subtitle">Source file: <strong>{{ original_name }}</strong></p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('save', doc_id=doc_id) }}" method="post">
+      <section class="card">
+        <h2>Extracted Fields</h2>
+        <p class="hint">Review the values below. Correct any mistakes before saving.</p>
+        <div class="fields-grid">
+          {% for key, label in field_labels.items() %}
+          <div class="form-group">
+            <label for="{{ key }}">{{ label }}</label>
+            <input
+              type="text"
+              id="{{ key }}"
+              name="{{ key }}"
+              value="{{ fields[key] }}"
+              placeholder="(not found)"
+            />
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <div class="actions">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">← Upload another</a>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+
+    <details class="card ocr-text">
+      <summary>Raw OCR Text (click to expand)</summary>
+      <pre>{{ ocr_text }}</pre>
+    </details>
+
+    <footer>
+      <p>Saving will copy the PDF as <code>checked_&lt;PO No&gt;.pdf</code> and export a JSON file.</p>
+    </footer>
+  </div>
+</body>
+</html>

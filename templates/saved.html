@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved – OCR Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✅ Document Saved</h1>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h2>Saved Files</h2>
+      <ul class="file-list">
+        <li>📄 <code>output/{{ pdf_name }}</code></li>
+        <li>🗂 <code>output/{{ json_name }}</code></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Final Field Values</h2>
+      <table class="results-table">
+        <tbody>
+          {% for key, label in field_labels.items() %}
+          <tr>
+            <th>{{ label }}</th>
+            <td>{{ fields[key] if fields[key] else '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <div class="actions">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">🔄 Process another document</a>
+    </div>
+  </div>
+</body>
+</html>

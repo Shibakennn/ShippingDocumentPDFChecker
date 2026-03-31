@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping Document OCR Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📦 Shipping Document OCR Checker</h1>
+      <p class="subtitle">Upload a scanned PDF to extract shipping information automatically.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h2>Upload PDF</h2>
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="pdf_file">Select scanned PDF (max 20 MB):</label>
+          <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" required />
+        </div>
+        <button type="submit" class="btn btn-primary">
+          🔍 Upload &amp; Extract
+        </button>
+      </form>
+    </section>
+
+    <footer>
+      <p>OCR may not be perfect – you can correct any field before saving.</p>
+    </footer>
+  </div>
+</body>
+</html>
